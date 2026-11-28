@@ -805,7 +805,6 @@ body {
         font-size: 0.8rem;
     }
 
-    /* Section Titles */
     .section-title {
         font-size: 1.7rem;
         margin-bottom: 25px;
@@ -817,7 +816,7 @@ body {
     }
 }
 
-/* ===== EXTRA SMALL PHONES (360px and below) ===== */
+
 @media (max-width: 360px) {
     .home-text h1 {
         font-size: 1.7rem;
@@ -838,7 +837,7 @@ body {
     }
 }
 
-/* ===== RESPONSIVE FOR LANDSCAPE PHONES ===== */
+
 @media (max-height: 600px) and (orientation: landscape) {
     .home {
         padding: 80px 0 40px;
@@ -868,7 +867,7 @@ body {
     }
 }
 
-/* ===== THEME TOGGLE BUTTON ===== */
+
 .nav-right {
     display: flex;
     align-items: center;
@@ -896,7 +895,7 @@ body {
     transform: rotate(20deg);
 }
 
-/* ===== SIGN IN BUTTON (NAVBAR) ===== */
+
 .nav-btn {
     display: inline-flex;
     align-items: center;
@@ -933,9 +932,7 @@ body {
     }
 }
 
-/* ============================================
-   DARK MODE VARIABLES
-   ============================================ */
+
 :root {
     /* Light Mode (Default) */
     --bg-primary: #ffffff;
@@ -955,7 +952,6 @@ body {
     --footer-text: #ffffff;
 }
 
-/* Dark Mode */
 [data-theme="dark"] {
     --bg-primary: #1a1a2e;
     --bg-secondary: #16213e;
@@ -974,16 +970,14 @@ body {
     --footer-text: #b0b0b0;
 }
 
-/* ============================================
-   APPLY VARIABLES
-   ============================================ */
+
 body {
     background: var(--bg-primary);
     color: var(--text-primary);
     transition: background 0.3s ease, color 0.3s ease;
 }
 
-/* Navbar */
+
 .navbar {
     background: var(--bg-nav);
     box-shadow: 0 2px 10px var(--shadow-color);
@@ -1030,7 +1024,7 @@ body {
     border-color: var(--text-primary);
 }
 
-/* About Section */
+
 .about {
     background: var(--bg-secondary);
 }

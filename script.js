@@ -143,7 +143,7 @@ function applyProfile(profile) {
     if (homeRole && profile.title) homeRole.textContent = profile.title;
     if (homeBio && profile.bio) homeBio.textContent = profile.bio;
 
-    // Keep the typing effect in sync with the admin-edited title
+
     if (profile.title) roles[0] = profile.title;
 
     if (homeImage && profile.profileImage) {
@@ -154,7 +154,7 @@ function applyProfile(profile) {
         };
     }
 
-    // Contact info (email, phone, location)
+
     const contactItems = document.querySelectorAll('.contact-item p');
     if (contactItems.length >= 3) {
         if (profile.email) contactItems[0].textContent = profile.email;
@@ -162,7 +162,7 @@ function applyProfile(profile) {
         if (profile.location) contactItems[2].textContent = profile.location;
     }
 
-    // Footer social links (linkedin, github)
+    
     const socialLinks = document.querySelectorAll('.footer-social a');
     if (socialLinks.length >= 2) {
         if (profile.linkedin) socialLinks[0].href = profile.linkedin;
