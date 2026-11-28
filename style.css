@@ -579,7 +579,7 @@ body {
         max-height: 300px;
     }
 
-    /* Skills Section */
+   
     .skills-content {
         grid-template-columns: 1fr;
         gap: 20px;
@@ -923,7 +923,7 @@ body {
     font-size: 0.85rem;
 }
 
-/* Sign In button on small screens */
+
 @media (max-width: 480px) {
     .nav-btn {
         padding: 6px 12px;
@@ -934,7 +934,7 @@ body {
 
 
 :root {
-    /* Light Mode (Default) */
+    
     --bg-primary: #ffffff;
     --bg-secondary: #f9f9f9;
     --bg-card: #ffffff;
@@ -1055,7 +1055,6 @@ body {
     box-shadow: 0 10px 30px var(--shadow-color);
 }
 
-/* Skills Section */
 .skills-section {
     background: var(--bg-primary);
 }
@@ -1082,7 +1081,7 @@ body {
     color: #fff;
 }
 
-/* Projects Section */
+
 .projects {
     background: var(--bg-secondary);
 }
@@ -1117,7 +1116,7 @@ body {
     color: #1d4ed8;
 }
 
-/* Contact Section */
+
 .contact {
     background: var(--bg-primary);
 }
@@ -1152,7 +1151,7 @@ body {
     color: var(--text-light);
 }
 
-/* Footer */
+
 .footer {
     background: var(--footer-bg);
     color: var(--footer-text);
@@ -1166,15 +1165,13 @@ body {
     color: #2563eb;
 }
 
-/* No Image Placeholder */
+
 .no-image {
     background: var(--bg-secondary) !important;
     color: var(--text-light) !important;
 }
 
-/* ============================================
-   TRANSITIONS FOR ALL ELEMENTS
-   ============================================ */
+
 * {
     transition: background-color 0.3s ease,
         color 0.3s ease,
@@ -1183,9 +1180,7 @@ body {
         transform 0.3s ease;
 }
 
-/* ============================================
-   RESPONSIVE - ADD THEME TOGGLE
-   ============================================ */
+
 @media (max-width: 768px) {
     .nav-right {
         gap: 10px;
