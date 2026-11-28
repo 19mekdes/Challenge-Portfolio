@@ -617,7 +617,7 @@ body {
         justify-content: center;
     }
 
-    /* Section Titles */
+   
     .section-title {
         font-size: 2rem;
         margin-bottom: 30px;
@@ -631,7 +631,6 @@ body {
 
 @media (max-width: 480px) {
 
-    /* General */
     .container {
         padding: 0 15px;
     }
@@ -651,7 +650,6 @@ body {
         padding: 15px;
     }
 
-    /* Home Section */
     .home-text h1 {
         font-size: 2rem;
     }
@@ -705,7 +703,6 @@ body {
         max-height: 250px;
     }
 
-    /* Skills Section */
     .skills-section {
         padding: 50px 0;
     }
@@ -726,7 +723,7 @@ body {
         font-size: 0.6rem;
     }
 
-    /* Projects Section */
+   
     .projects {
         padding: 50px 0;
     }
@@ -752,7 +749,7 @@ body {
         font-size: 0.85rem;
     }
 
-    /* Contact Section */
+    
     .contact {
         padding: 50px 0;
     }
@@ -788,7 +785,6 @@ body {
         text-align: center;
     }
 
-    /* Footer */
     .footer {
         padding: 30px 0;
     }
@@ -1007,7 +1003,6 @@ body {
     color: var(--text-primary);
 }
 
-/* Home Section */
 .home-text h1 {
     color: var(--text-primary);
 }
