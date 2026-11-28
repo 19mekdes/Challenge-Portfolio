@@ -4,18 +4,13 @@ const profileController = require('../controllers/profileController');
 const { isAuthenticated } = require('../middleware/auth');
 const { uploadSingle, handleUploadError, getFileInfo } = require('../middleware/upload');
 
-
 router.get('/', profileController.getProfile);
-
 
 router.get('/:id', profileController.getProfileById);
 
-
 router.put('/', isAuthenticated, profileController.updateProfile);
 
-
 router.patch('/', isAuthenticated, profileController.patchProfile);
-
 
 router.post(
     '/upload-image',
@@ -53,7 +48,6 @@ router.post(
         }
     }
 );
-
 
 router.post('/reset', isAuthenticated, profileController.resetProfile);
 
