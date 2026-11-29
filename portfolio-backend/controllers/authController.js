@@ -16,7 +16,7 @@ function login(req, res) {
 
 
     if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
-       
+
         const token = generateToken(username);
         activeTokens.push(token);
 
