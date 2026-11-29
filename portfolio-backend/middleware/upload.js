@@ -64,12 +64,11 @@ const uploadSingle = (fieldName) => {
     return upload.single(fieldName);
 };
 
-// Multiple files upload
+
 const uploadMultiple = (fieldName, maxCount) => {
     return upload.array(fieldName, maxCount || 10);
 };
 
-// Multiple fields upload
 const uploadFields = (fields) => {
     return upload.fields(fields);
 };

@@ -237,7 +237,6 @@ function deleteSkill(id) {
 }
 
 function editSkill(id) {
-    // Find the skill
     fetch(`${API_BASE}/skills`)
         .then(res => res.json())
         .then(data => {
