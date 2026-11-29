@@ -1,7 +1,6 @@
 const { Pool } = require('pg');
 require('dotenv').config();
 
-// Create connection pool
 const pool = new Pool({
     host: process.env.DB_HOST || 'localhost',
     user: process.env.DB_USER || 'postgres',
@@ -13,7 +12,6 @@ const pool = new Pool({
     connectionTimeoutMillis: 2000,
 });
 
-// Test connection
 async function testConnection() {
     try {
         const client = await pool.connect();
@@ -26,12 +24,12 @@ async function testConnection() {
     }
 }
 
-// Execute query helper
+
 async function query(text, params = []) {
     try {
         const start = Date.now();
         const result = await pool.query(text, params);
-        // Only log query details in development to avoid noisy production logs
+
         if (process.env.NODE_ENV !== 'production') {
             console.log('Executed query', { text, duration: Date.now() - start, rows: result.rowCount });
         }
@@ -42,7 +40,6 @@ async function query(text, params = []) {
     }
 }
 
-// Transaction helper
 async function transaction(callback) {
     const client = await pool.connect();
     try {
@@ -58,19 +55,16 @@ async function transaction(callback) {
     }
 }
 
-// Get single row
 async function getOne(text, params = []) {
     const result = await query(text, params);
     return result.rows[0] || null;
 }
 
-// Get multiple rows
 async function getAll(text, params = []) {
     const result = await query(text, params);
     return result.rows || [];
 }
 
-// Insert and return
 async function insertAndReturn(text, params = []) {
     const result = await query(text + ' RETURNING *', params);
     return result.rows[0] || null;

@@ -162,7 +162,7 @@ async function importData(req, res) {
         }
 
         await transaction(async (client) => {
-            // Profile (single row)
+            
             if (imported.profile) {
                 await client.query(
                     `UPDATE profile SET name=$1, title=$2, bio=$3, email=$4, phone=$5,
@@ -176,7 +176,7 @@ async function importData(req, res) {
                 );
             }
 
-            // About (single row)
+          
             if (imported.about) {
                 await client.query(
                     `UPDATE about SET title=$1, description=$2, experience=$3, education=$4, image=$5 WHERE id=1`,
@@ -187,7 +187,6 @@ async function importData(req, res) {
                 );
             }
 
-            // Skills (replace all)
             if (Array.isArray(imported.skills)) {
                 await client.query('DELETE FROM skills');
                 for (const skill of imported.skills) {
@@ -198,7 +197,7 @@ async function importData(req, res) {
                 }
             }
 
-            // Projects (replace all)
+          
             if (Array.isArray(imported.projects)) {
                 await client.query('DELETE FROM projects');
                 for (const project of imported.projects) {
@@ -213,7 +212,6 @@ async function importData(req, res) {
                 }
             }
 
-            // Messages (replace all)
             if (Array.isArray(imported.messages)) {
                 await client.query('DELETE FROM messages');
                 for (const message of imported.messages) {

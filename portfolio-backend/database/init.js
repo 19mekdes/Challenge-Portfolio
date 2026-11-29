@@ -72,7 +72,7 @@ async function createTables() {
 }
 
 async function seedIfEmpty() {
-    // Profile
+  
     const profileCount = (await query('SELECT COUNT(*)::int AS c FROM profile')).rows[0].c;
     if (profileCount === 0) {
         await query(
@@ -92,7 +92,6 @@ async function seedIfEmpty() {
         );
     }
 
-    // About
     const aboutCount = (await query('SELECT COUNT(*)::int AS c FROM about')).rows[0].c;
     if (aboutCount === 0) {
         await query(
@@ -108,7 +107,6 @@ async function seedIfEmpty() {
         );
     }
 
-    // Skills
     const skillsCount = (await query('SELECT COUNT(*)::int AS c FROM skills')).rows[0].c;
     if (skillsCount === 0) {
         for (const skill of data.skills) {
@@ -119,7 +117,7 @@ async function seedIfEmpty() {
         }
     }
 
-    // Projects
+
     const projectsCount = (await query('SELECT COUNT(*)::int AS c FROM projects')).rows[0].c;
     if (projectsCount === 0) {
         for (const project of data.projects) {

@@ -2,7 +2,7 @@ const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
 
 function isAuthenticated(req, res, next) {
-    // Get token from header
+    
     const token = req.headers.authorization;
     
     if (!token) {
