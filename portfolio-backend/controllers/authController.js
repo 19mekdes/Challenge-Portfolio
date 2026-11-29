@@ -6,7 +6,7 @@ let activeTokens = [];
 function login(req, res) {
     const { username, password } = req.body;
 
-    // Validate input
+
     if (!username || !password) {
         return res.status(400).json({
             success: false,
@@ -14,9 +14,9 @@ function login(req, res) {
         });
     }
 
-    // Check credentials
+
     if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
-        // Generate simple token (in production, use JWT)
+       
         const token = generateToken(username);
         activeTokens.push(token);
 
@@ -40,7 +40,6 @@ function login(req, res) {
 function logout(req, res) {
     const token = req.headers.authorization;
 
-    // Remove token from active tokens
     activeTokens = activeTokens.filter(t => t !== token);
 
     res.json({
@@ -70,7 +69,6 @@ function changePassword(req, res) {
         });
     }
 
-    // Check current password
     if (currentPassword !== ADMIN_PASSWORD) {
         return res.status(401).json({
             success: false,
@@ -88,7 +86,6 @@ function changePassword(req, res) {
 }
 
 function generateToken(username) {
-    // Simple token generation (for demo only)
     const timestamp = Date.now();
     const random = Math.random().toString(36).substring(7);
     return Buffer.from(`${username}:${timestamp}:${random}`).toString('base64');

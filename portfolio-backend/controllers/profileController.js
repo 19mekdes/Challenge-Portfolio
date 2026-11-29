@@ -29,8 +29,6 @@ async function getProfile(req, res) {
     }
 }
 
-     // GET PROFILE BY ID (Public)
-
 async function getProfileById(req, res) {
     try {
         const { id } = req.params;

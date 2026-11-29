@@ -1,7 +1,6 @@
 const nodemailer = require('nodemailer');
 const { getAll, getOne } = require('../config/database');
 
-// Configure email transporter
 const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {
@@ -10,7 +9,6 @@ const transporter = nodemailer.createTransport({
     }
 });
 
-// Escape values before embedding them in the notification email HTML
 function escapeHtml(value) {
     return String(value == null ? '' : value)
         .replace(/&/g, '&amp;')
@@ -71,7 +69,7 @@ async function sendMessage(req, res) {
             });
         }
 
-        // Validate email format (also guards the email replyTo header)
+        
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             return res.status(400).json({
                 success: false,
@@ -79,7 +77,7 @@ async function sendMessage(req, res) {
             });
         }
 
-        // Save the message to the database (persists across restarts)
+        
         const saved = await getOne(
             'INSERT INTO messages (name, email, message) VALUES ($1, $2, $3) RETURNING *',
             [name.trim(), email.trim(), message.trim()]
