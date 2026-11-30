@@ -14,8 +14,7 @@ CREATE TABLE IF NOT EXISTS users (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Insert default admin user (password: admin123)
--- Password hash is for 'admin123' using bcrypt
+
 INSERT INTO users (username, email, full_name, role) 
 VALUES ('admin', 'mekdesw60@gmail.com', 'Mekdes Wale', 'admin')
 ON CONFLICT (username) DO NOTHING;
@@ -36,7 +35,7 @@ CREATE TABLE IF NOT EXISTS profile (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Insert default profile
+
 INSERT INTO profile (name, title, bio, email, phone, location, github, linkedin, profile_image)
 VALUES (
     'Mekdes Wale',
@@ -50,9 +49,7 @@ VALUES (
     'image/mekdi.jpg'
 ) ON CONFLICT (id) DO NOTHING;
 
--- ============================================
--- TABLE: about
--- ============================================
+
 CREATE TABLE IF NOT EXISTS about (
     id SERIAL PRIMARY KEY,
     title VARCHAR(100) NOT NULL,
@@ -64,7 +61,6 @@ CREATE TABLE IF NOT EXISTS about (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Insert default about
 INSERT INTO about (title, description, experience, education, image)
 VALUES (
     'About Me',
@@ -74,9 +70,7 @@ VALUES (
     'image/About.jpg'
 ) ON CONFLICT (id) DO NOTHING;
 
--- ============================================
--- TABLE: skills
--- ============================================
+
 CREATE TABLE IF NOT EXISTS skills (
     id SERIAL PRIMARY KEY,
     category VARCHAR(50) NOT NULL,
@@ -86,11 +80,9 @@ CREATE TABLE IF NOT EXISTS skills (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Create indexes
 CREATE INDEX IF NOT EXISTS idx_skills_category ON skills(category);
 CREATE INDEX IF NOT EXISTS idx_skills_name ON skills(name);
 
--- Insert default skills
 INSERT INTO skills (category, name, level) VALUES
 ('Frontend', 'HTML', 90),
 ('Frontend', 'CSS', 85),
