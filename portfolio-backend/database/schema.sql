@@ -112,12 +112,11 @@ CREATE TABLE IF NOT EXISTS projects (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Create indexes
 CREATE INDEX IF NOT EXISTS idx_projects_title ON projects(title);
 CREATE INDEX IF NOT EXISTS idx_projects_status ON projects(status);
 CREATE INDEX IF NOT EXISTS idx_projects_featured ON projects(featured);
 
--- Insert default projects
+
 INSERT INTO projects (title, description, tags, image, link, featured) VALUES
 (
     'Dental Clinic Management System',
@@ -168,9 +167,7 @@ INSERT INTO projects (title, description, tags, image, link, featured) VALUES
     FALSE
 ) ON CONFLICT (id) DO NOTHING;
 
--- ============================================
--- TABLE: messages
--- ============================================
+
 CREATE TABLE IF NOT EXISTS messages (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -186,9 +183,7 @@ CREATE INDEX IF NOT EXISTS idx_messages_email ON messages(email);
 CREATE INDEX IF NOT EXISTS idx_messages_is_read ON messages(is_read);
 CREATE INDEX IF NOT EXISTS idx_messages_created_at ON messages(created_at DESC);
 
--- ============================================
--- TABLE: sessions (for authentication)
--- ============================================
+
 CREATE TABLE IF NOT EXISTS sessions (
     id SERIAL PRIMARY KEY,
     user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -201,9 +196,7 @@ CREATE TABLE IF NOT EXISTS sessions (
 CREATE INDEX IF NOT EXISTS idx_sessions_token ON sessions(token);
 CREATE INDEX IF NOT EXISTS idx_sessions_expires_at ON sessions(expires_at);
 
--- ============================================
--- TABLE: activity_logs (Audit Trail)
--- ============================================
+
 CREATE TABLE IF NOT EXISTS activity_logs (
     id SERIAL PRIMARY KEY,
     user_id INT REFERENCES users(id) ON DELETE SET NULL,
@@ -221,34 +214,26 @@ CREATE INDEX IF NOT EXISTS idx_activity_logs_action ON activity_logs(action);
 CREATE INDEX IF NOT EXISTS idx_activity_logs_entity ON activity_logs(entity_type, entity_id);
 CREATE INDEX IF NOT EXISTS idx_activity_logs_created_at ON activity_logs(created_at DESC);
 
--- ============================================
--- VIEWS
--- ============================================
 
--- View: Recent messages
 CREATE OR REPLACE VIEW recent_messages AS
 SELECT id, name, email, message, is_read, created_at
 FROM messages
 ORDER BY created_at DESC
 LIMIT 10;
 
--- View: Project count by status
+
 CREATE OR REPLACE VIEW project_status_count AS
 SELECT status, COUNT(*) as count
 FROM projects
 GROUP BY status;
 
--- View: Skill categories
+
 CREATE OR REPLACE VIEW skill_categories AS
 SELECT DISTINCT category
 FROM skills
 ORDER BY category;
 
--- ============================================
--- FUNCTIONS
--- ============================================
 
--- Function: Get dashboard statistics
 CREATE OR REPLACE FUNCTION get_dashboard_stats()
 RETURNS JSON AS $$
 DECLARE
@@ -265,7 +250,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Function: Mark message as read
+
 CREATE OR REPLACE FUNCTION mark_message_read(msg_id INT)
 RETURNS VOID AS $$
 BEGIN
@@ -273,7 +258,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Function: Get skills by category
+
 CREATE OR REPLACE FUNCTION get_skills_by_category(cat VARCHAR)
 RETURNS TABLE(
     id INT,
