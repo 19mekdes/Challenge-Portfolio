@@ -274,7 +274,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Function: Search projects
+
 CREATE OR REPLACE FUNCTION search_projects(search_term VARCHAR)
 RETURNS TABLE(
     id INT,
@@ -296,11 +296,8 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- ============================================
--- TRIGGERS
--- ============================================
 
--- Function: Update updated_at column
+
 CREATE OR REPLACE FUNCTION update_updated_at()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -309,7 +306,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Triggers for each table
+
 CREATE TRIGGER update_users_updated_at
     BEFORE UPDATE ON users
     FOR EACH ROW
@@ -365,11 +362,8 @@ CREATE TRIGGER after_project_update
     FOR EACH ROW
     EXECUTE FUNCTION log_project_update();
 
--- ============================================
--- SAMPLE QUERIES
--- ============================================
 
--- Get all skills grouped by category
+
 SELECT category, 
        COUNT(*) as count,
        array_agg(name ORDER BY name) as skills,
@@ -389,22 +383,18 @@ SELECT COUNT(*) as unread_count
 FROM messages
 WHERE is_read = FALSE;
 
--- Get recent activity
+
 SELECT * FROM activity_logs
 ORDER BY created_at DESC
 LIMIT 20;
 
--- Search projects using function
+
 SELECT * FROM search_projects('dental');
 
--- Get dashboard stats using function
+
 SELECT get_dashboard_stats();
 
--- ============================================
--- MAINTENANCE
--- ============================================
 
--- Delete old sessions (older than 7 days)
 DELETE FROM sessions 
 WHERE expires_at < (NOW() - INTERVAL '7 days');
 
