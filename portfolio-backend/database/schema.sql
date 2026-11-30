@@ -1,7 +1,6 @@
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
-
 CREATE TABLE IF NOT EXISTS users (
     id SERIAL PRIMARY KEY,
     username VARCHAR(50) UNIQUE NOT NULL,
@@ -14,11 +13,9 @@ CREATE TABLE IF NOT EXISTS users (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-
 INSERT INTO users (username, email, full_name, role) 
 VALUES ('admin', 'mekdesw60@gmail.com', 'Mekdes Wale', 'admin')
 ON CONFLICT (username) DO NOTHING;
-
 
 CREATE TABLE IF NOT EXISTS profile (
     id SERIAL PRIMARY KEY,
@@ -34,7 +31,6 @@ CREATE TABLE IF NOT EXISTS profile (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-
 
 INSERT INTO profile (name, title, bio, email, phone, location, github, linkedin, profile_image)
 VALUES (
@@ -178,7 +174,7 @@ CREATE TABLE IF NOT EXISTS messages (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Create indexes
+
 CREATE INDEX IF NOT EXISTS idx_messages_email ON messages(email);
 CREATE INDEX IF NOT EXISTS idx_messages_is_read ON messages(is_read);
 CREATE INDEX IF NOT EXISTS idx_messages_created_at ON messages(created_at DESC);
@@ -372,13 +368,13 @@ FROM skills
 GROUP BY category
 ORDER BY category;
 
--- Get featured projects with their tags
+
 SELECT id, title, description, tags, image, link
 FROM projects
 WHERE featured = TRUE
 ORDER BY created_at DESC;
 
--- Get unread messages count
+
 SELECT COUNT(*) as unread_count
 FROM messages
 WHERE is_read = FALSE;
