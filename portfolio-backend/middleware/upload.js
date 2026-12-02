@@ -77,7 +77,7 @@ const uploadFields = (fields) => {
 
 const handleUploadError = (err, req, res, next) => {
     if (err instanceof multer.MulterError) {
-        
+
         if (err.code === 'FILE_TOO_LARGE') {
             return res.status(400).json({
                 success: false,

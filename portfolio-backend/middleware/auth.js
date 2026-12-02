@@ -2,22 +2,22 @@ const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
 
 function isAuthenticated(req, res, next) {
-    
+
     const token = req.headers.authorization;
-    
+
     if (!token) {
         return res.status(401).json({
             success: false,
             message: 'Unauthorized. Please provide a valid token.'
         });
     }
-    
-    
+
+
     if (token === ADMIN_PASSWORD) {
         return next();
     }
-    
-    
+
+
     res.status(401).json({
         success: false,
         message: 'Invalid or expired token. Please login again.'
@@ -27,7 +27,7 @@ function isAuthenticated(req, res, next) {
 
 function login(req, res) {
     const { username, password } = req.body;
-    
+
     if (!username || !password) {
         return res.status(400).json({
             success: false,
