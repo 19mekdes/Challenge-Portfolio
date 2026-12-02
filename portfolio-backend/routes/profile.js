@@ -25,12 +25,12 @@ router.post(
                     message: 'No file uploaded'
                 });
             }
-            
+
             const fileInfo = getFileInfo(req.file);
-            
-            
+
+
             const imagePath = fileInfo.url;
-            
+
             res.json({
                 success: true,
                 message: 'Profile image uploaded successfully!',

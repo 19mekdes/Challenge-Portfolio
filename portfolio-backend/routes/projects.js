@@ -16,7 +16,7 @@ router.post(
     uploadSingle('image'),
     handleUploadError,
     (req, res, next) => {
-        
+
         if (req.file) {
             req.body.image = getFileInfo(req.file).url;
         }
