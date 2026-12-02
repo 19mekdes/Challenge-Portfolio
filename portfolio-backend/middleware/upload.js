@@ -2,7 +2,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 
-// Allowed file types
+
 const ALLOWED_TYPES = {
     'image/jpeg': '.jpg',
     'image/jpg': '.jpg',
@@ -12,17 +12,16 @@ const ALLOWED_TYPES = {
     'image/svg+xml': '.svg'
 };
 
-// Max file size (5MB)
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 
-// Configure storage
+
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
 
         const uploadPath = path.join(__dirname, '..', 'public', 'uploads');
 
-        // Create folder if it doesn't exist
+
         if (!fs.existsSync(uploadPath)) {
             fs.mkdirSync(uploadPath, { recursive: true });
         }
@@ -30,7 +29,7 @@ const storage = multer.diskStorage({
         cb(null, uploadPath);
     },
     filename: (req, file, cb) => {
-        // Generate unique filename
+
         const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
         const ext = path.extname(file.originalname);
         const name = path.basename(file.originalname, ext);
@@ -38,17 +37,14 @@ const storage = multer.diskStorage({
     }
 });
 
-
-
 const fileFilter = (req, file, cb) => {
-    // Check if file type is allowed
+
     if (ALLOWED_TYPES[file.mimetype]) {
         cb(null, true);
     } else {
         cb(new Error(`File type ${file.mimetype} is not allowed. Allowed: ${Object.keys(ALLOWED_TYPES).join(', ')}`), false);
     }
 };
-
 
 const upload = multer({
     storage: storage,
@@ -58,12 +54,9 @@ const upload = multer({
     fileFilter: fileFilter
 });
 
-
-
 const uploadSingle = (fieldName) => {
     return upload.single(fieldName);
 };
-
 
 const uploadMultiple = (fieldName, maxCount) => {
     return upload.array(fieldName, maxCount || 10);
