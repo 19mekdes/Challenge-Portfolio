@@ -57,10 +57,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 function showSection(sectionName) {
-   
+
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
 
- 
+
     document.getElementById(sectionName + 'Section').classList.add('active');
 
     document.querySelectorAll('.sidebar-btn').forEach(btn => btn.classList.remove('active'));
