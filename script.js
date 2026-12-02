@@ -93,7 +93,7 @@ function renderProjects(projectData) {
 }
 
 async function loadFromAPI() {
-    
+
     const results = await Promise.allSettled([
         fetch(`${API_BASE}/profile`),
         fetch(`${API_BASE}/about`),
@@ -115,7 +115,7 @@ async function loadFromAPI() {
     renderSkills(skills);
     renderProjects(projects);
 
-    
+
     setTimeout(animateSkillBars, 300);
 }
 
@@ -162,7 +162,7 @@ function applyProfile(profile) {
         if (profile.location) contactItems[2].textContent = profile.location;
     }
 
-    
+
     const socialLinks = document.querySelectorAll('.footer-social a');
     if (socialLinks.length >= 2) {
         if (profile.linkedin) socialLinks[0].href = profile.linkedin;
@@ -323,7 +323,7 @@ async function handleSubmit(event) {
     const email = emailInput.value.trim();
     const message = messageInput.value.trim();
 
-    
+
     if (!name || !email || !message) {
         showStatus('⚠️ Please fill in all fields!', '#dc2626', statusDiv);
         return;
@@ -335,14 +335,14 @@ async function handleSubmit(event) {
         return;
     }
 
-   
+
     const originalText = submitBtn.innerHTML;
     submitBtn.innerHTML = '⏳ Sending...';
     submitBtn.disabled = true;
     showStatus('⏳ Sending your message...', '#2563eb', statusDiv);
 
     try {
-      
+
         const response = await fetch(`${API_BASE}/contact/send`, {
             method: 'POST',
             headers: {
@@ -357,7 +357,7 @@ async function handleSubmit(event) {
             showStatus('✅ Message sent successfully! I will get back to you soon.', '#059669', statusDiv);
             form.reset();
 
-          
+
             setTimeout(() => {
                 if (statusDiv) statusDiv.textContent = '';
             }, 5000);
@@ -369,7 +369,7 @@ async function handleSubmit(event) {
         showStatus('❌ Failed to connect to server. Please try again later.', '#dc2626', statusDiv);
     }
 
-  
+
     submitBtn.innerHTML = originalText;
     submitBtn.disabled = false;
 }
