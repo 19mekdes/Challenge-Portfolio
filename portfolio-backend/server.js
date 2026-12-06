@@ -9,7 +9,7 @@ const aboutRoutes = require('./routes/about');
 const skillsRoutes = require('./routes/skills');
 const projectsRoutes = require('./routes/projects');
 const adminRoutes = require('./routes/admin');
-const authRoutes = require('./routes/auth');  
+const authRoutes = require('./routes/auth');
 
 const { initDatabase } = require('./database/init');
 
@@ -46,7 +46,7 @@ app.use('/api/about', aboutRoutes);
 app.use('/api/skills', skillsRoutes);
 app.use('/api/projects', projectsRoutes);
 app.use('/api/admin', adminRoutes);
-app.use('/api/auth', authRoutes);  
+app.use('/api/auth', authRoutes);
 
 
 app.get('/api/health', (req, res) => {
@@ -84,21 +84,20 @@ app.get(['/admin', '/admin.html'], (req, res) => {
 
 
 app.use((req, res, next) => {
-    
+
     if (req.path.startsWith('/api/')) {
         return res.status(404).json({
             success: false,
             message: 'API endpoint not found'
         });
     }
-    
+
     if (req.method !== 'GET' && req.method !== 'HEAD') {
         return next();
     }
-    
+
     res.sendFile(path.join(FRONTEND_DIR, 'index.html'));
 });
-
 
 
 app.use((req, res) => {
@@ -111,15 +110,15 @@ app.use((req, res) => {
 
 app.use((err, req, res, next) => {
     console.error('❌ Error:', err.stack);
-    
-    
+
+
     if (err.code === 'FILE_TOO_LARGE') {
         return res.status(400).json({
             success: false,
             message: 'File too large. Max size is 5MB'
         });
     }
-    
+
 
     if (err.name === 'ValidationError') {
         return res.status(400).json({
@@ -127,7 +126,7 @@ app.use((err, req, res, next) => {
             message: err.message
         });
     }
-    
+
 
     if (err.code === 'ER_DUP_ENTRY') {
         return res.status(409).json({
@@ -135,12 +134,12 @@ app.use((err, req, res, next) => {
             message: 'Duplicate entry found'
         });
     }
-    
+
 
     res.status(500).json({
         success: false,
-        message: process.env.NODE_ENV === 'production' 
-            ? 'Something went wrong!' 
+        message: process.env.NODE_ENV === 'production'
+            ? 'Something went wrong!'
             : err.message
     });
 });
@@ -151,13 +150,13 @@ app.listen(PORT, async () => {
     console.log(`🔗 Admin Panel: http://localhost:${PORT}/admin`);
     console.log(`🔐 Auth Endpoint: http://localhost:${PORT}/api/auth/login`);
     console.log(`📧 Email: ${process.env.EMAIL_USER || 'Not configured'}`);
-    
-    
+
+
     const dbReady = await initDatabase();
     if (!dbReady) {
         console.log('⚠️  API will fail until the DB_* credentials in .env are fixed.');
     }
-    
+
     console.log(`\n📋 Available Routes:`);
     console.log(`  GET  /api/health - Server status`);
     console.log(`  GET  /api/profile - Profile data`);
