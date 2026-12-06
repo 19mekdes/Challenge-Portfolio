@@ -245,7 +245,7 @@ function editSkill(id) {
                 document.getElementById('sCategory').value = skill.category;
                 document.getElementById('sName').value = skill.name;
                 document.getElementById('sLevel').value = skill.level;
-                // Change button to update
+
                 const form = document.getElementById('skillForm');
                 const submitBtn = form.querySelector('button[type="submit"]');
                 submitBtn.innerHTML = '<i class="fas fa-save"></i> Update Skill';
