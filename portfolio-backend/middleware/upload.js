@@ -66,8 +66,6 @@ const uploadFields = (fields) => {
     return upload.fields(fields);
 };
 
-
-
 const handleUploadError = (err, req, res, next) => {
     if (err instanceof multer.MulterError) {
 
