@@ -128,7 +128,6 @@ function escapeHTML(str) {
         .replace(/'/g, '&#39;');
 }
 
-
 function applyProfile(profile) {
     if (!profile) return;
 
