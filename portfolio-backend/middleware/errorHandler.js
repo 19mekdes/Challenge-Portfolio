@@ -13,7 +13,6 @@ function errorHandler(err, req, res, next) {
     });
 }
 
-
 function notFoundHandler(req, res) {
     res.status(404).json({
         success: false,

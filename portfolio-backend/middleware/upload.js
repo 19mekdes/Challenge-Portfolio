@@ -2,7 +2,6 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 
-
 const ALLOWED_TYPES = {
     'image/jpeg': '.jpg',
     'image/jpg': '.jpg',

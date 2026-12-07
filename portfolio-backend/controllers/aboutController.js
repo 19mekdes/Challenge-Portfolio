@@ -71,7 +71,6 @@ async function resetAbout(req, res) {
     }
 }
 
-
 const PATCHABLE_ABOUT = ['title', 'description', 'experience', 'education', 'image'];
 
 async function patchAbout(req, res) {
