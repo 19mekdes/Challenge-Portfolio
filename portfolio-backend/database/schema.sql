@@ -188,7 +188,6 @@ CREATE TABLE IF NOT EXISTS sessions (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Create indexes
 CREATE INDEX IF NOT EXISTS idx_sessions_token ON sessions(token);
 CREATE INDEX IF NOT EXISTS idx_sessions_expires_at ON sessions(expires_at);
 
@@ -205,7 +204,6 @@ CREATE TABLE IF NOT EXISTS activity_logs (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Create indexes
 CREATE INDEX IF NOT EXISTS idx_activity_logs_action ON activity_logs(action);
 CREATE INDEX IF NOT EXISTS idx_activity_logs_entity ON activity_logs(entity_type, entity_id);
 CREATE INDEX IF NOT EXISTS idx_activity_logs_created_at ON activity_logs(created_at DESC);
@@ -328,7 +326,6 @@ CREATE TRIGGER update_projects_updated_at
     FOR EACH ROW
     EXECUTE FUNCTION update_updated_at();
 
--- Trigger: Log activity when message is created
 CREATE OR REPLACE FUNCTION log_message_creation()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -343,7 +340,6 @@ CREATE TRIGGER after_message_insert
     FOR EACH ROW
     EXECUTE FUNCTION log_message_creation();
 
--- Trigger: Log activity when project is updated
 CREATE OR REPLACE FUNCTION log_project_update()
 RETURNS TRIGGER AS $$
 BEGIN

@@ -1,7 +1,6 @@
 const { getAll, getOne, query } = require('../config/database');
 const data = require('../models/data');
 
-
 function normalizeTags(tags) {
     if (tags === undefined || tags === null) return undefined;
     if (Array.isArray(tags)) return tags.map(t => String(t).trim()).filter(Boolean);
